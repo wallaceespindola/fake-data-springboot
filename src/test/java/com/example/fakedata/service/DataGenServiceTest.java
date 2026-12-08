@@ -49,9 +49,9 @@ class DataGenServiceTest
    }
 
    @Test
-   void randomUserViaEasyRandomGeneratesValidUser()
+   void randomUserViaInstancioGeneratesValidUser()
    {
-      User user = dataGenService.randomUserViaEasyRandom();
+      User user = dataGenService.randomUserViaInstancio();
 
       assertNotNull(user);
       assertNotNull(user.getId());
@@ -63,10 +63,10 @@ class DataGenServiceTest
    }
 
    @Test
-   void randomUserViaEasyRandomGeneratesUniqueUsers()
+   void randomUserViaInstancioGeneratesUniqueUsers()
    {
-      User user1 = dataGenService.randomUserViaEasyRandom();
-      User user2 = dataGenService.randomUserViaEasyRandom();
+      User user1 = dataGenService.randomUserViaInstancio();
+      User user2 = dataGenService.randomUserViaInstancio();
 
       assertNotNull(user1);
       assertNotNull(user2);
@@ -91,7 +91,7 @@ class DataGenServiceTest
    }
 
    @Test
-   void manyUsersWithEasyRandomReturnsCorrectCount()
+   void manyUsersWithInstancioReturnsCorrectCount()
    {
       int count = 5;
       List<User> users = dataGenService.manyUsers(count, true);

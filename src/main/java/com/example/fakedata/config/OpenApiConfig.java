@@ -23,7 +23,7 @@ public class OpenApiConfig
       return new io.swagger.v3.oas.models.OpenAPI().info(
             new Info()
                   .title("Fake Data Spring-Boot API")
-                  .description("Demo API using Datafaker + Easy Random over Spring-Boot")
+                  .description("Demo API using Datafaker + Instancio over Spring-Boot")
                   .version("1.0.0")
                   .license(new License().name("Apache 2.0")
                         .url("https://www.apache.org/licenses/LICENSE-2.0.html")))

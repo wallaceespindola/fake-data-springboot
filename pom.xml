@@ -5,7 +5,7 @@
    <parent>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-parent</artifactId>
-      <version>3.5.16</version>
+      <version>4.2.0</version>
       <relativePath/>
    </parent>
 
@@ -22,18 +22,18 @@
    </developers>
 
    <properties>
-      <java.version>21</java.version>
+      <java.version>25</java.version>
       <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-      <springdoc.version>2.10.0</springdoc.version>
-      <datafaker.version>2.7.0</datafaker.version>
-      <easyrandom.version>7.1.1</easyrandom.version>
+      <springdoc.version>3.2.1</springdoc.version>
+      <datafaker.version>3.0.0</datafaker.version>
+      <instancio.version>6.2.2</instancio.version>
       <lombok.version>1.18.48</lombok.version>
    </properties>
 
    <dependencies>
       <dependency>
          <groupId>org.springframework.boot</groupId>
-         <artifactId>spring-boot-starter-web</artifactId>
+         <artifactId>spring-boot-starter-webmvc</artifactId>
       </dependency>
       <dependency>
          <groupId>org.springframework.boot</groupId>
@@ -56,21 +56,11 @@
          <version>${datafaker.version}</version>
       </dependency>
 
-      <!-- Code from 2020 - has few CVEs -->
-      <!-- &lt;!&ndash; https://mvnrepository.com/artifact/org.jeasy/easy-random-core &ndash;&gt;-->
-      <!-- <dependency>-->
-      <!--    <groupId>org.jeasy</groupId>-->
-      <!--    <artifactId>easy-random-core</artifactId>-->
-      <!--    <version>5.0.0</version>-->
-      <!--    <scope>test</scope>-->
-      <!-- </dependency>-->
-
-      <!-- Code from 2025 - has no CVE -->
-      <!-- https://mvnrepository.com/artifact/io.github.dvgaba/easy-random-core -->
+      <!-- Instancio builds whole objects (successor pick for the archived EasyRandom) -->
       <dependency>
-         <groupId>io.github.dvgaba</groupId>
-         <artifactId>easy-random-core</artifactId>
-         <version>${easyrandom.version}</version>
+         <groupId>org.instancio</groupId>
+         <artifactId>instancio-core</artifactId>
+         <version>${instancio.version}</version>
       </dependency>
 
       <!-- <dependency> -->

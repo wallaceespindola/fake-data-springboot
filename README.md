@@ -32,7 +32,7 @@
 
 ## Introduction
 
-A compact Java 21 / Spring Boot project showcasing **Datafaker** + **Easy Random** to generate fake users.
+A compact Java 25 / Spring Boot project showcasing **Datafaker** + **Instancio** to generate fake users.
 
 Includes Swagger UI, Actuator with custom health checks, Docker with health checks,
 GitHub Actions CI/CD, Dependabot automation, comprehensive unit tests, Postman collection,
@@ -40,7 +40,7 @@ and a static tester page.
 
 ## Features
 
-- 🎲 **Fake Data Generation**: Uses Datafaker and Easy Random libraries
+- 🎲 **Fake Data Generation**: Uses Datafaker and Instancio libraries
 - 📊 **REST API**: Generate single or multiple fake users via HTTP endpoints
 - 📝 **API Documentation**: Interactive Swagger UI and OpenAPI 3 specs
 - 💚 **Health Monitoring**: Spring Boot Actuator with custom timestamp indicator
@@ -52,11 +52,11 @@ and a static tester page.
 
 ## Tech Stack
 
-- **Java 21** - Latest LTS version
-- **Spring Boot 3** - Web, Actuator
+- **Java 25** - Latest LTS version
+- **Spring Boot 4.2** - Web, Actuator
 - **springdoc-openapi** - Swagger UI & OpenAPI 3
 - **Datafaker** - Realistic fake data generation
-- **Easy Random** - Random object generation
+- **Instancio** - Random object generation
 - **Maven** - Build automation
 - **JUnit 5** - Unit testing framework
 - **Lombok** - Reduce boilerplate code
@@ -105,13 +105,13 @@ make clean      # Clean build artifacts
 ### Generate Users
 
 ```http
-GET /api/users/generate?count=5&easy=false
+GET /api/users/generate?count=5&instancio=false
 ```
 
 **Parameters:**
 
 - `count` (optional, default=10): Number of users to generate
-- `easy` (optional, default=false): Use Easy Random (true) or Datafaker (false)
+- `instancio` (optional, default=false): Use Instancio (true) or Datafaker (false)
 
 **Response:**
 
@@ -152,7 +152,7 @@ make test
 ### Test Coverage
 
 - ✅ User generation with Datafaker
-- ✅ User generation with Easy Random
+- ✅ User generation with Instancio
 - ✅ Bulk user generation
 - ✅ Email format validation
 - ✅ Unique ID generation

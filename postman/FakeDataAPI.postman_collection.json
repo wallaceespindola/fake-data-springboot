@@ -19,10 +19,10 @@
       }
     },
     {
-      "name": "GET /api/users/{count}?easy=true",
+      "name": "GET /api/users/{count}?instancio=true",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/users/3?easy=true"
+        "url": "{{baseUrl}}/api/users/3?instancio=true"
       }
     },
     {

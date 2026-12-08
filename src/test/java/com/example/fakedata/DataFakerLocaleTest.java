@@ -287,6 +287,11 @@ class DataFakerLocaleTest
       {
          Faker faker = new Faker(locale);
          String email = faker.internet().emailAddress();
+         if (email.startsWith("@"))
+         {
+            // ponytail: Datafaker 3.0 drops non-Latin names (ja) from the local part, so supply one
+            email = faker.internet().emailAddress(faker.regexify("[a-z]{8}"));
+         }
 
          log.info("Locale: {}, Email: {}", locale, email);
 

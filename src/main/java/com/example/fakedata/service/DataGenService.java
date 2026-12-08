@@ -1,13 +1,13 @@
 package com.example.fakedata.service;
 
+import static org.instancio.Select.field;
+
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import org.jeasy.random.EasyRandom;
-import org.jeasy.random.EasyRandomParameters;
+import org.instancio.Instancio;
 import org.springframework.stereotype.Service;
 
 import com.example.fakedata.domain.User;
@@ -20,8 +20,6 @@ import net.datafaker.Faker;
 public class DataGenService
 {
    private final Faker faker = new Faker(Locale.ENGLISH);
-   private final EasyRandom easyRandom = new EasyRandom(
-         new EasyRandomParameters().seed(System.currentTimeMillis()).stringLengthRange(5, 20));
 
    public User randomUserViaDatafaker()
    {
@@ -36,22 +34,24 @@ public class DataGenService
       return u;
    }
 
-   public User randomUserViaEasyRandom()
+   /**
+    * Instancio fills every field of the object; Datafaker supplies the fields where realism matters.
+    */
+   public User randomUserViaInstancio()
    {
-      User u = easyRandom.nextObject(User.class);
-      if (u.getId() == null || u.getId().isBlank())
-      {
-         u.setId(UUID.randomUUID().toString());
-      }
-      u.setFullName(faker.name().fullName());
-      u.setEmail(faker.internet().emailAddress());
-      log.info("Generated user via EasyRandom: {}", u);
+      User u = Instancio.of(User.class) //
+            .supply(field(User::getId), () -> UUID.randomUUID().toString()) //
+            .supply(field(User::getFullName), () -> faker.name().fullName()) //
+            .supply(field(User::getEmail), () -> faker.internet().emailAddress()) //
+            .create();
+      log.info("Generated user via Instancio: {}", u);
       return u;
    }
 
-   public List<User> manyUsers(int count, boolean easy)
+   public List<User> manyUsers(int count, boolean instancio)
    {
-      return IntStream.range(0, Math.max(0, count)).mapToObj(
-            i -> easy ? randomUserViaEasyRandom() : randomUserViaDatafaker()).collect(Collectors.toList());
+      return IntStream.range(0, Math.max(0, count))
+            .mapToObj(i -> instancio ? randomUserViaInstancio() : randomUserViaDatafaker())
+            .toList();
    }
 }

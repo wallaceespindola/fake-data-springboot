@@ -90,7 +90,7 @@
         <p>Try the endpoints quickly:</p>
         <label>Count: <input id='count' min='1' type='number' value='3'></label>
         <button class='btn' onclick='callUsers()'>GET /api/users/{count} (DataFaker)</button>
-        <button class='btn' onclick='callUsersEasy()'>GET /api/users/{count}?easy=true (EastRandom)</button>
+        <button class='btn' onclick='callUsersInstancio()'>GET /api/users/{count}?instancio=true (Instancio)</button>
         <button class='btn' onclick='callCreate()'>POST /api/users/create/{count}</button>
         <button class='btn' onclick='callCreateGet()'>GET /api/users/create/{count}</button>
         <button class='btn' onclick='callHealth()'>GET /actuator/health</button>
@@ -139,9 +139,9 @@
             document.getElementById('out').textContent = JSON.stringify(await res.json(), null, 2);
         }
 
-        async function callUsersEasy() {
+        async function callUsersInstancio() {
             const c = document.getElementById('count').value || 1;
-            const res = await fetch(`/api/users/${c}?easy=true`);
+            const res = await fetch(`/api/users/${c}?instancio=true`);
             document.getElementById('out').textContent = JSON.stringify(await res.json(), null, 2);
         }
 

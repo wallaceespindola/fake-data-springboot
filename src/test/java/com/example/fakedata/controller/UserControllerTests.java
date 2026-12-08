@@ -25,7 +25,7 @@ class UserControllerTests
    }
 
    @Test
-   void generateUsersWithEasyRandomReturnsTimestampAndData()
+   void generateUsersWithInstancioReturnsTimestampAndData()
    {
       ApiResponse<List<UserDto>> resp = controller.generateUsers(2, true);
       assertNotNull(resp.timestamp());

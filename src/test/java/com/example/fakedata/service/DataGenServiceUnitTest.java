@@ -66,9 +66,9 @@ class DataGenServiceUnitTest
    }
 
    @Test
-   void randomUserViaEasyRandomGeneratesValidUser()
+   void randomUserViaInstancioGeneratesValidUser()
    {
-      User user = dataGenService.randomUserViaEasyRandom();
+      User user = dataGenService.randomUserViaInstancio();
 
       assertNotNull(user, "User should not be null");
       assertNotNull(user.getId(), "User ID should not be null");
@@ -80,10 +80,10 @@ class DataGenServiceUnitTest
    }
 
    @Test
-   void randomUserViaEasyRandomGeneratesUniqueUsers()
+   void randomUserViaInstancioGeneratesUniqueUsers()
    {
-      User user1 = dataGenService.randomUserViaEasyRandom();
-      User user2 = dataGenService.randomUserViaEasyRandom();
+      User user1 = dataGenService.randomUserViaInstancio();
+      User user2 = dataGenService.randomUserViaInstancio();
 
       assertNotNull(user1, "First user should not be null");
       assertNotNull(user2, "Second user should not be null");
@@ -91,9 +91,9 @@ class DataGenServiceUnitTest
    }
 
    @Test
-   void randomUserViaEasyRandomGeneratesValidEmail()
+   void randomUserViaInstancioGeneratesValidEmail()
    {
-      User user = dataGenService.randomUserViaEasyRandom();
+      User user = dataGenService.randomUserViaInstancio();
 
       assertNotNull(user.getEmail());
       assertTrue(user.getEmail().matches("^[^@]+@[^@]+\\.[^@]+$"), 
@@ -118,7 +118,7 @@ class DataGenServiceUnitTest
    }
 
    @Test
-   void manyUsersWithEasyRandomReturnsCorrectCount()
+   void manyUsersWithInstancioReturnsCorrectCount()
    {
       int count = 5;
       List<User> users = dataGenService.manyUsers(count, true);
@@ -170,7 +170,7 @@ class DataGenServiceUnitTest
    }
 
    @Test
-   void manyUsersGeneratesUniqueIdsWithEasyRandom()
+   void manyUsersGeneratesUniqueIdsWithInstancio()
    {
       int count = 10;
       List<User> users = dataGenService.manyUsers(count, true);
@@ -215,9 +215,9 @@ class DataGenServiceUnitTest
    }
 
    @Test
-   void randomUserViaEasyRandomHasRequiredFieldsPopulated()
+   void randomUserViaInstancioHasRequiredFieldsPopulated()
    {
-      User user = dataGenService.randomUserViaEasyRandom();
+      User user = dataGenService.randomUserViaInstancio();
 
       assertNotNull(user.getId());
       assertNotNull(user.getFullName());

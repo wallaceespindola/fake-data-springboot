@@ -21,7 +21,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping(path = "/api/users", produces = MediaType.APPLICATION_JSON_VALUE)
-@Tag(name = "Users", description = "Fake user generation endpoints using Datafaker + EasyRandom")
+@Tag(name = "Users", description = "Fake user generation endpoints using Datafaker + Instancio")
 public class UserController
 {
    private final DataGenService service;
@@ -34,10 +34,10 @@ public class UserController
    @GetMapping("/{count}")
    @Operation(summary = "Generate N users (Datafaker by default)")
    public ApiResponse<List<UserDto>> generateUsers(
-         @PathVariable int count, @RequestParam(name = "easy", defaultValue = "false") boolean easy)
+         @PathVariable int count, @RequestParam(name = "instancio", defaultValue = "false") boolean instancio)
    {
       return ApiResponse.of(
-            service.manyUsers(count, easy).stream().map(UserMapper::toDto).collect(Collectors.toList()));
+            service.manyUsers(count, instancio).stream().map(UserMapper::toDto).collect(Collectors.toList()));
    }
 
    @GetMapping("/one")
