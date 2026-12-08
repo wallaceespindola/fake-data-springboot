@@ -1,0 +1,7 @@
+flowchart LR
+    R["GET /api/users/{count}"] --> M{"instancio=true?"}
+    M -- no --> D["DataFaker<br/>builds each field"]
+    M -- yes --> I["Instancio<br/>creates the whole User"]
+    I --> S["DataFaker supplies<br/>id, name, email"]
+    D --> A["ApiResponse<br/>data + timestamp"]
+    S --> A

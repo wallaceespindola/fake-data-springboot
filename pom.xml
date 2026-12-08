@@ -56,7 +56,7 @@
          <version>${datafaker.version}</version>
       </dependency>
 
-      <!-- Instancio builds whole objects (successor pick for the archived EasyRandom) -->
+      <!-- Instancio builds whole objects (EasyRandom is in maintenance mode; Central stops at 5.0.0) -->
       <dependency>
          <groupId>org.instancio</groupId>
          <artifactId>instancio-core</artifactId>
