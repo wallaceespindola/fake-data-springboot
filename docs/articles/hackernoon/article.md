@@ -4,7 +4,7 @@ Title: Your Test Data Is Lying to You: DataFaker and Instancio on Java 25
 Canonical (first published): https://medium.com/@wallaceespindola/stop-faking-john-doe-how-to-generate-realistic-data-in-java-with-datafaker-easyrandom-94eef3d4e4bd
 Original on HackerNoon: No
 Category: Software Engineering
-Tags: java, spring boot, testing, test data, datafaker, software testing, programming, software development
+Tags: java, spring boot, testing, test data generation, unit testing, software testing, programming, software development
 Meta description: John Doe is not a test strategy. Generate realistic test data in Java 25 with DataFaker 3 for the values and Instancio for whole objects.
 tldr: "John Doe" test data hides bugs and makes demos look fake. Use DataFaker for realistic values and Instancio to build whole objects, since EasyRandom has been in maintenance mode for years. Updated for Java 25, Spring Boot 4.2 and DataFaker 3.0, including one upgrade gotcha.
 Featured image: banner.jpg (1400x600)
